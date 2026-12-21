@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit answer' if entry.id else 'New answer' }}{% endblock %}
+{% block content %}
+<header class="page-title"><a class="back" href="{{ url_for('admin.knowledge') }}">← Knowledge base</a><h1>{{ 'Edit answer' if entry.id else 'New answer' }}</h1></header>
+<form method="post" class="card form kb-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="field {{ 'has-error' if errors.title }}"><label for="title">Topic title</label>
+    <input class="input" id="title" name="title" maxlength="150" value="{{ entry.title or '' }}" placeholder="e.g. Refund policy">
+    <div class="field-error">{{ errors.title }}</div></div>
+  <div class="field {{ 'has-error' if errors.patterns }}"><label for="patterns">Example questions <small class="muted">– one per line; the more variety, the better</small></label>
+    <textarea class="input textarea" id="patterns" name="patterns" rows="6">{{ entry.patterns or prefill }}</textarea>
+    <div class="field-error">{{ errors.patterns }}</div></div>
+  <div class="field {{ 'has-error' if errors.answer }}"><label for="answer">Answer <small class="muted">– use **bold** for emphasis and “• ” for bullets</small></label>
+    <textarea class="input textarea" id="answer" name="answer" rows="6">{{ entry.answer or '' }}</textarea>
+    <div class="field-error">{{ errors.answer }}</div></div>
+  <div class="field"><label for="quick_replies">Suggested follow-ups <small class="muted">– separated by |</small></label>
+    <input class="input" id="quick_replies" name="quick_replies" value="{{ entry.quick_replies or '' }}" placeholder="Join the waitlist|Talk to a human"></div>
+  <div class="field"><label for="action">Extra action</label>
+    <select class="select" id="action" name="action">
+      {% for val, label in [("", "None"), ("open_scanner", "Show 'Open the card scanner' button"), ("handoff", "Offer WhatsApp / email hand-off"), ("start_waitlist", "Start waitlist sign-up in chat")] %}
+      <option value="{{ val }}" {% if (entry.action or '') == val %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></div>
+  <div class="form-actions start"><button class="btn btn-dark" type="submit">Save answer</button><a class="btn btn-ghost" href="{{ url_for('admin.knowledge') }}">Cancel</a></div>
+</form>
+{% endblock %}

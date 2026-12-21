@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% block title %}Knowledge base{% endblock %}
+{% block content %}
+<header class="page-title row"><div><h1>Knowledge base</h1><p>The approved answers the assistant gives. Changes apply instantly – no code or redeploy.</p></div>
+  <a class="btn btn-dark" href="{{ url_for('admin.knowledge_edit') }}">{{ icon('plus') }} New answer</a></header>
+<section class="card flush">
+  <table class="table"><thead><tr><th>Topic</th><th>Example questions</th><th>Action</th><th>Status</th><th></th></tr></thead><tbody>
+  {% for e in entries %}
+  <tr class="{{ '' if e.is_active else 'off' }}"><td><strong>{{ e.title }}</strong><br><small class="muted">{{ e.answer[:90] }}{% if e.answer|length > 90 %}…{% endif %}</small></td>
+    <td>{{ e.pattern_list|length }}</td><td>{{ e.action|replace('_', ' ') or '–' }}</td>
+    <td><span class="tag {{ '' if e.is_active else 'warn' }}">{{ 'Active' if e.is_active else 'Off' }}</span></td>
+    <td class="actions"><a href="{{ url_for('admin.knowledge_edit', entry_id=e.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('admin.knowledge_toggle', entry_id=e.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="link-btn">{{ 'Turn off' if e.is_active else 'Turn on' }}</button></form></td></tr>
+  {% endfor %}
+  </tbody></table>
+</section>
+{% endblock %}

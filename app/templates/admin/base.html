@@ -1,0 +1,39 @@
+{% from "partials/macros.html" import icon %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}Admin{% endblock %} – Avtive Console</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/mark.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin">
+  {% include "partials/icons.html" %}
+  {% if staff %}
+  {% set nav = [("admin.dashboard", "Overview", "cards"), ("admin.waitlist", "Waitlist", "user"), ("admin.conversations", "Conversations", "chat"),
+                ("admin.unanswered", "Unanswered", "warn"), ("admin.knowledge", "Knowledge base", "note"), ("admin.audit_log", "Audit log", "shield")] %}
+  <aside class="side">
+    <a class="side-brand" href="{{ url_for('admin.dashboard') }}"><img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Avtive"><span>Console</span></a>
+    <nav aria-label="Admin">
+      {% for ep, label, ic in nav %}
+      <a href="{{ url_for(ep) }}" {% if request.endpoint == ep or (ep == 'admin.conversations' and request.endpoint == 'admin.conversation') or (ep == 'admin.knowledge' and request.endpoint == 'admin.knowledge_edit') %}aria-current="page"{% endif %}>{{ icon(ic) }} {{ label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="side-foot">
+      <span>{{ staff.name }}<small>{{ staff.email }}</small></span>
+      <form method="post" action="{{ url_for('admin.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline btn-sm" type="submit">Log out</button></form>
+      <a class="view-site" href="{{ url_for('public.index') }}" target="_blank" rel="noopener">View website {{ icon('arrow') }}</a>
+    </div>
+  </aside>
+  {% endif %}
+  <main class="{{ 'console' if staff else 'auth' }}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}<div class="flash {{ cat }}" role="status">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% block title %}Transcript{% endblock %}
+{% block content %}
+<header class="page-title"><a class="back" href="{{ url_for('admin.conversations') }}">← Conversations</a><h1>Transcript</h1>
+  <p>Started {{ chat.created_at|pkt('%d-%m-%Y %H:%M') }} PKT · {{ messages|length }} messages{% if chat.handed_off %} · asked for a human{% endif %}</p></header>
+<section class="card transcript">
+  {% for m in messages %}
+  <div class="t-msg {{ m.sender }}">
+    <div class="t-bubble">{{ m.text }}</div>
+    <div class="t-meta">{{ m.created_at|pkt('%H:%M:%S') }}
+      {% if m.sender == 'bot' %} · <span class="tag {{ 'warn' if m.intent == 'fallback' else '' }}">{{ m.intent }}</span>{% if m.confidence is not none %} · match {{ '%.0f%%'|format(100 * m.confidence) }}{% endif %}
+      {% if m.feedback == 1 %} · 👍{% elif m.feedback == -1 %} · 👎{% endif %}{% endif %}</div>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "admin/base.html" %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+<header class="page-title"><h1>Audit log</h1><p>Security-relevant events. Read-only.</p></header>
+<section class="card flush">
+  <table class="table"><thead><tr><th>When (PKT)</th><th>Who</th><th>Event</th><th>Detail</th><th>IP</th></tr></thead><tbody>
+  {% for a in page.items %}<tr><td>{{ a.created_at|pkt('%d-%m-%Y %H:%M:%S') }}</td><td>{{ a.actor }}</td><td><span class="tag {{ 'warn' if 'fail' in a.event or 'blocked' in a.event }}">{{ a.event }}</span></td><td>{{ a.detail }}</td><td>{{ a.ip }}</td></tr>
+  {% else %}<tr><td colspan="5" class="empty">No events yet.</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% include "admin/_pager.html" %}
+{% endblock %}
