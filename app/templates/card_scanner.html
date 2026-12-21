@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon %}
+{% block title %}Card Scanner – Avtive{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/scanner.css') }}">{% endblock %}
+{% block content %}
+<section class="scanner-page">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">Paper card to digital contact in seconds</p>
+      <h1 class="gradient-heading h-section">Card Scanner</h1>
+      <p class="lead">Snap or upload any traditional business card. Avtive reads the details, you check them, and the contact is ready to save.</p>
+    </header>
+
+    <ol class="stepper" aria-label="Progress" data-stepper>
+      <li class="is-active" data-step="1"><span>1</span> Upload</li>
+      <li data-step="2"><span>2</span> Scan</li>
+      <li data-step="3"><span>3</span> Review</li>
+      <li data-step="4"><span>4</span> Save</li>
+    </ol>
+
+    <div class="scanner-grid">
+      <!-- ================= capture -->
+      <div class="panel capture" data-capture>
+        <div class="dropzone" data-dropzone tabindex="0" role="button" aria-label="Upload a business card photo">
+          <div class="dz-empty" data-dz-empty>
+            <span class="dz-icon">{{ icon('scan') }}</span>
+            <h2>Drag &amp; drop a card photo</h2>
+            <p>JPG, PNG or WEBP · up to 8 MB</p>
+            <div class="dz-actions">
+              <label class="btn btn-dark btn-md">{{ icon('upload') }} Upload photo
+                <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" data-file></label>
+              <label class="btn btn-outline btn-md">{{ icon('camera') }} Take photo
+                <input type="file" accept="image/*" capture="environment" class="sr-only" data-file></label>
+            </div>
+          </div>
+          <div class="dz-preview" data-dz-preview hidden>
+            <img alt="Selected business card" data-preview-img>
+            <div class="scan-overlay" data-scan-overlay hidden><span class="beam"></span><span class="scan-label">Reading card…</span></div>
+          </div>
+        </div>
+        <div class="capture-foot">
+          <p class="privacy">{{ icon('shield') }} Your photo is processed in memory and never stored.</p>
+          <button class="btn btn-ghost btn-sm" type="button" data-reset hidden>{{ icon('refresh') }} Scan another card</button>
+        </div>
+        <div class="samples">
+          <p>No card handy? Try a sample:</p>
+          <div class="sample-list">
+            {% for file, label in [("card_light_designer.png", "Light card"), ("card_dark_ceo.png", "Dark card"), ("card_marketing.png", "With LinkedIn"), ("card_photo_angled.jpg", "Angled photo")] %}
+            <button type="button" class="sample" data-sample="{{ url_for('static', filename='img/samples/' ~ file) }}" aria-label="Scan sample: {{ label }}">
+              <img src="{{ url_for('static', filename='img/samples/' ~ file) }}" alt="" loading="lazy"><span>{{ label }}</span></button>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="tips">
+          <h3>Tips for a perfect scan</h3>
+          <ul><li>Plain, contrasting background</li><li>Even light, no glare</li><li>Card fills most of the frame</li></ul>
+        </div>
+      </div>
+
+      <!-- ================= results -->
+      <div class="panel results" data-results>
+        <div class="results-empty" data-results-empty>
+          <span class="empty-art">{{ icon('cards') }}</span>
+          <h2>Your contact details will appear here</h2>
+          <p>Name, title, company, phone, email, website and address are detected automatically. You can edit anything before saving.</p>
+        </div>
+
+        <form class="results-form" data-results-form hidden novalidate>
+          <div class="results-head">
+            <div><h2>Review details</h2><p data-scan-summary></p></div>
+            <div class="quality" data-quality><span class="quality-label">OCR quality</span><div class="meter"><i data-meter></i></div><strong data-quality-text></strong></div>
+          </div>
+          <div class="notice" data-warning hidden></div>
+
+          <div class="dcard" aria-label="Digital card preview">
+            <div class="dcard-band"></div>
+            <div class="dcard-body">
+              <span class="dcard-avatar" data-preview="initials">?</span>
+              <div><strong data-preview="full_name">Name</strong><span data-preview="job_title"></span><small data-preview="company"></small></div>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            {% set fields = [
+              ("full_name", "Full name", "user", "text", "name"),
+              ("job_title", "Job title", "briefcase", "text", "organization-title"),
+              ("company", "Company", "building", "text", "organization"),
+              ("email", "Email", "mail", "email", "email"),
+              ("mobile", "Mobile", "phone", "tel", "tel"),
+              ("phone", "Office phone", "phone", "tel", "tel"),
+              ("website", "Website", "globe", "text", "url"),
+              ("linkedin", "LinkedIn", "linkedin", "text", "url"),
+              ("address", "Address", "pin", "text", "street-address"),
+            ] %}
+            {% for key, label, ic, type, ac in fields %}
+            <div class="sfield {{ 'wide' if key in ('address',) else '' }}" data-field="{{ key }}">
+              <label for="f-{{ key }}">{{ icon(ic) }} {{ label }} <span class="conf" data-conf></span></label>
+              <input class="input" id="f-{{ key }}" name="{{ key }}" type="{{ type }}" autocomplete="off" maxlength="{{ 300 if key == 'address' else 255 }}">
+              <div class="field-error" data-error-for="{{ key }}"></div>
+            </div>
+            {% endfor %}
+            <div class="sfield wide">
+              <label for="f-notes">{{ icon('note') }} Notes <span class="hint">e.g. where you met</span></label>
+              <textarea class="input textarea" id="f-notes" name="notes" rows="2" maxlength="1000" placeholder="Met at NSTP Expo – follow up about the beta"></textarea>
+            </div>
+          </div>
+
+          <details class="raw"><summary>Show recognised text</summary><pre data-raw></pre></details>
+
+          <div class="results-actions">
+            <button class="btn btn-dark" type="submit" data-save>{{ icon('check') }} Save contact</button>
+            <button class="btn btn-outline btn-md" type="button" data-vcard>{{ icon('download') }} Download vCard</button>
+            <a class="btn btn-ghost" href="{{ url_for('public.contacts') }}">My contacts {{ icon('arrow') }}</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/scanner.js') }}" defer></script>{% endblock %}

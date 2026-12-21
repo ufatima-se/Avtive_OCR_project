@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon %}
+{% block title %}My contacts – Avtive{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/scanner.css') }}">{% endblock %}
+{% block content %}
+<section class="scanner-page">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">Cards you've scanned on this device</p>
+      <h1 class="gradient-heading h-section">My contacts</h1>
+      <div class="cta-row tight"><a class="btn btn-dark" href="{{ url_for('public.card_scanner') }}">{{ icon('scan') }} Scan a new card</a></div>
+    </header>
+
+    {% if contacts %}
+    <div class="contact-grid" data-contact-grid>
+      {% for c in contacts %}
+      <article class="dcard contact" data-contact="{{ c.id }}">
+        <div class="dcard-band"></div>
+        <div class="dcard-body">
+          {% set nm = (c.full_name or c.company or '?') %}<span class="dcard-avatar">{{ (nm.split()[:2]|map('first')|join)|upper }}</span>
+          <div><strong>{{ c.full_name or 'Unnamed contact' }}</strong>
+            {% if c.job_title %}<span>{{ c.job_title }}</span>{% endif %}
+            {% if c.company %}<small>{{ c.company }}</small>{% endif %}</div>
+        </div>
+        <ul class="dcard-rows">
+          {% if c.mobile %}<li>{{ icon('phone') }} <a href="tel:{{ c.mobile|replace(' ', '') }}">{{ c.mobile }}</a></li>{% endif %}
+          {% if c.phone %}<li>{{ icon('phone') }} <a href="tel:{{ c.phone|replace(' ', '') }}">{{ c.phone }}</a></li>{% endif %}
+          {% if c.email %}<li>{{ icon('mail') }} <a href="mailto:{{ c.email }}">{{ c.email }}</a></li>{% endif %}
+          {% if c.website %}<li>{{ icon('globe') }} <span>{{ c.website }}</span></li>{% endif %}
+          {% if c.address %}<li>{{ icon('pin') }} <span>{{ c.address }}</span></li>{% endif %}
+          {% if c.notes %}<li class="note">{{ icon('note') }} <span>{{ c.notes }}</span></li>{% endif %}
+        </ul>
+        <footer class="dcard-actions">
+          <small>Scanned {{ c.created_at|pkt('%d-%m-%Y') }}</small>
+          <a class="btn btn-outline btn-sm" href="{{ url_for('api.contact_vcard', contact_id=c.id) }}">{{ icon('download') }} vCard</a>
+          <button class="btn btn-ghost btn-sm danger" type="button" data-delete="{{ c.id }}" aria-label="Delete {{ c.full_name or 'contact' }}">{{ icon('trash') }}</button>
+        </footer>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="results-empty standalone" data-contacts-empty {% if contacts %}hidden{% endif %}>
+      <span class="empty-art">{{ icon('cards') }}</span>
+      <h2>No contacts yet</h2>
+      <p>Scan your first paper business card and it will show up here.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/contacts.js') }}" defer></script>{% endblock %}
