@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+{% block title %}Conversations{% endblock %}
+{% block content %}
+<header class="page-title"><h1>Conversations</h1><p>Every chat with the Avtive Assistant, newest first.</p></header>
+<section class="card flush">
+  <table class="table"><thead><tr><th>Started</th><th>Last activity</th><th>Messages</th><th>Status</th><th></th></tr></thead><tbody>
+  {% for chat in page.items %}
+  <tr><td>{{ chat.created_at|pkt('%d-%m-%Y %H:%M') }}</td><td>{{ chat.last_active|pkt('%d-%m-%Y %H:%M') }}</td><td>{{ chat.messages.count() }}</td>
+    <td>{% if chat.handed_off %}<span class="tag warn">Asked for a human</span>{% else %}<span class="tag">Self-served</span>{% endif %}</td>
+    <td><a href="{{ url_for('admin.conversation', session_id=chat.id) }}">Open transcript →</a></td></tr>
+  {% else %}<tr><td colspan="5" class="empty">No conversations yet.</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% include "admin/_pager.html" %}
+{% endblock %}

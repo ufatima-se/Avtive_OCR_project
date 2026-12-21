@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="login-card">
+  <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Avtive" class="login-logo">
+  <h1>Staff console</h1>
+  <p>Sign in to manage the waitlist, chatbot answers and scanner insights.</p>
+  {% if error %}<div class="flash error" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" class="form" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="username" required value="{{ request.form.email or '' }}"></div>
+    <div class="field"><label for="password">Password</label><input class="input" id="password" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn-dark btn-block" type="submit">Sign in</button>
+  </form>
+  <a class="back-link" href="{{ url_for('public.index') }}">← Back to website</a>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "admin/base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<header class="page-title"><h1>Overview</h1><p>How the website, assistant and card scanner are performing.</p></header>
+<section class="stats">
+  <div class="stat"><span>Waitlist sign-ups</span><strong>{{ stats.waitlist }}</strong><small>+{{ stats.waitlist_week }} in the last 7 days</small></div>
+  <div class="stat"><span>Chat conversations</span><strong>{{ stats.conversations }}</strong><small>{{ stats.handoffs }} handed to a human</small></div>
+  <div class="stat"><span>Assistant answer rate</span><strong>{{ stats.answer_rate ~ '%' if stats.answer_rate is not none else '–' }}</strong><small>{{ stats.unanswered }} unanswered questions</small></div>
+  <div class="stat"><span>Rated helpful</span><strong>{{ stats.helpful_rate ~ '%' if stats.helpful_rate is not none else '–' }}</strong><small>of answers with feedback</small></div>
+  <div class="stat"><span>Contacts saved from scans</span><strong>{{ stats.scans_saved }}</strong><small>avg OCR quality {{ '%.0f%%'|format(stats.avg_ocr) if stats.avg_ocr else '–' }}</small></div>
+</section>
+<div class="two-col">
+  <section class="card">
+    <h2>Waitlist by role</h2>
+    {% set total = stats.waitlist or 1 %}
+    {% for role, n in by_role %}
+    <div class="bar-row"><span>{{ role }}</span><div class="bar"><i data-width="{{ (100 * n / total)|round(0) }}"></i></div><b>{{ n }}</b></div>
+    {% else %}<p class="muted">No sign-ups yet.</p>{% endfor %}
+    <h3>By channel</h3>
+    <div class="chips">{% for src in ['website', 'chatbot', 'beta-page'] %}<span class="chip-stat">{{ src|replace('-', ' ')|capitalize }} <b>{{ by_source.get(src, 0) }}</b></span>{% endfor %}</div>
+  </section>
+  <section class="card">
+    <h2>Top assistant topics</h2>
+    {% set top_n = (top_intents[0][1] if top_intents else 1) %}
+    {% for intent, n in top_intents %}
+    <div class="bar-row"><span>{{ intent|replace('_', ' ') }}</span><div class="bar green"><i data-width="{{ (100 * n / top_n)|round(0) }}"></i></div><b>{{ n }}</b></div>
+    {% else %}<p class="muted">No conversations yet.</p>{% endfor %}
+  </section>
+</div>
+<section class="card">
+  <div class="card-head"><h2>Latest sign-ups</h2><a href="{{ url_for('admin.waitlist') }}">View all →</a></div>
+  <table class="table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Channel</th><th>Joined</th></tr></thead><tbody>
+  {% for e in recent %}<tr><td>{{ e.name }}</td><td>{{ e.email }}</td><td>{{ e.role }}</td><td><span class="tag">{{ e.source }}</span></td><td>{{ e.created_at|pkt('%d-%m-%Y') }}</td></tr>
+  {% else %}<tr><td colspan="5" class="muted">No sign-ups yet.</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% endblock %}

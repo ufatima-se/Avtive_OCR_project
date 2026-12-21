@@ -1,0 +1,13 @@
+{% extends "admin/base.html" %}
+{% block title %}Unanswered questions{% endblock %}
+{% block content %}
+<header class="page-title"><h1>Unanswered questions</h1><p>Questions the assistant could not match. Turn frequent ones into new answers so it keeps getting better.</p></header>
+<section class="card flush">
+  <table class="table"><thead><tr><th>Question</th><th>Asked</th><th></th></tr></thead><tbody>
+  {% for q in questions %}
+  <tr><td>“{{ q.text }}”</td><td>{{ q.when|pkt('%d-%m-%Y %H:%M') }}</td>
+    <td class="actions"><a href="{{ url_for('admin.knowledge_edit', q=q.text) }}">Create answer →</a> <a href="{{ url_for('admin.conversation', session_id=q.session_id) }}">Context</a></td></tr>
+  {% else %}<tr><td colspan="3" class="empty">Nothing here – the assistant has answered everything so far.</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% endblock %}

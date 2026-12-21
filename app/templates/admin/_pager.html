@@ -1,0 +1,7 @@
+{% if page.pages > 1 %}
+<nav class="pager" aria-label="Pagination">
+  {% if page.has_prev %}<a class="btn btn-outline btn-sm" href="{{ url_for(request.endpoint, page=page.prev_num, **request.args.to_dict()|dict_without_page) }}">← Previous</a>{% endif %}
+  <span>Page {{ page.page }} of {{ page.pages }}</span>
+  {% if page.has_next %}<a class="btn btn-outline btn-sm" href="{{ url_for(request.endpoint, page=page.next_num, **request.args.to_dict()|dict_without_page) }}">Next →</a>{% endif %}
+</nav>
+{% endif %}

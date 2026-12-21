@@ -1,0 +1,18 @@
+{% extends "admin/base.html" %}
+{% block title %}Waitlist{% endblock %}
+{% block content %}
+<header class="page-title row"><div><h1>Waitlist</h1><p>{{ page.total }} people waiting for beta access.</p></div>
+  <a class="btn btn-outline" href="{{ url_for('admin.waitlist_csv', q=q, role=role) }}">{{ icon('download') }} Export CSV</a></header>
+<form class="filters" method="get">
+  <input class="input" name="q" value="{{ q }}" placeholder="Search name or email" aria-label="Search">
+  <select class="select" name="role" aria-label="Role"><option value="">All roles</option>{% for r in roles %}<option {% if r == role %}selected{% endif %}>{{ r }}</option>{% endfor %}</select>
+  <button class="btn btn-dark btn-sm" type="submit">Filter</button>
+</form>
+<section class="card flush">
+  <table class="table"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Channel</th><th>Joined</th></tr></thead><tbody>
+  {% for e in page.items %}<tr><td>{{ e.name }}</td><td>{{ e.email }}</td><td>{{ e.phone or '–' }}</td><td>{{ e.role }}</td><td><span class="tag">{{ e.source }}</span></td><td>{{ e.created_at|pkt('%d-%m-%Y %H:%M') }}</td></tr>
+  {% else %}<tr><td colspan="6" class="empty">No sign-ups match your search.</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% include "admin/_pager.html" %}
+{% endblock %}
