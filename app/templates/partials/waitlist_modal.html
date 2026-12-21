@@ -1,0 +1,37 @@
+{% from "partials/macros.html" import icon %}
+<div class="modal" id="waitlist-modal" role="dialog" aria-modal="true" aria-labelledby="waitlist-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <button class="modal-close" type="button" aria-label="Close" data-close-modal>{{ icon('close') }}</button>
+    <img class="modal-logo" src="{{ url_for('static', filename='img/logo.svg') }}" alt="Avtive">
+    <p class="tagline">Redefining Networking</p>
+    <div data-waitlist-body>
+      <h2 class="gradient-heading h-small" id="waitlist-title">Early Access!</h2>
+      <p class="modal-text">Join the Waitlist Today! Be among the first to experience Avtive with priority access &amp; exclusive perks.</p>
+      <form class="form" id="waitlist-form" novalidate>
+        <div class="field"><label class="sr-only" for="wl-name">Your Name</label>
+          <input class="input" id="wl-name" name="name" placeholder="Your Name" autocomplete="name" required maxlength="100">
+          <div class="field-error" data-error-for="name"></div></div>
+        <div class="field"><label class="sr-only" for="wl-email">Email Address</label>
+          <input class="input" id="wl-email" name="email" type="email" placeholder="Email Address" autocomplete="email" required maxlength="255">
+          <div class="field-error" data-error-for="email"></div></div>
+        <div class="field"><label class="sr-only" for="wl-phone">Phone Number</label>
+          <input class="input" id="wl-phone" name="phone" type="tel" placeholder="Phone Number" autocomplete="tel" maxlength="30">
+          <div class="field-error" data-error-for="phone"></div></div>
+        <div class="field"><label class="sr-only" for="wl-role">Role</label>
+          <select class="select" id="wl-role" name="role" required>
+            <option value="">Role</option>
+            {% for r in roles %}<option>{{ r }}</option>{% endfor %}
+          </select>
+          <div class="field-error" data-error-for="role"></div></div>
+        <div class="form-status" data-form-status role="status" aria-live="polite"></div>
+        <div class="form-actions"><button class="btn btn-coral" type="submit">Request Early Access</button></div>
+      </form>
+    </div>
+    <div class="success-state" data-waitlist-success hidden>
+      <span class="tick">{{ icon('check') }}</span>
+      <h2 class="gradient-heading h-small">You're on the list!</h2>
+      <p class="modal-text" data-success-text>We'll email you when beta access opens.</p>
+      <button class="btn btn-dark" type="button" data-close-modal>Done</button>
+    </div>
+  </div>
+</div>

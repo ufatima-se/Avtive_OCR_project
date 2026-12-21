@@ -1,0 +1,156 @@
+{
+  "_comment": "Seed content for the Avtive Assistant. Answers summarise avtive.app; staff can edit them in Admin > Knowledge base. Items marked review_with_avtive need confirmation from Avtive before launch.",
+  "entries": [
+    {
+      "intent": "greeting",
+      "title": "Greeting",
+      "patterns": ["hi", "hello", "hey there", "assalam o alaikum", "salam", "good morning", "good evening", "hey avtive"],
+      "answer": "Hi! I'm the Avtive Assistant. I can tell you about Avtive's digital business card, help you scan a paper business card, or add you to the early-access waitlist. What would you like to do?",
+      "quick_replies": ["What is Avtive?", "Scan a business card", "Join the waitlist"]
+    },
+    {
+      "intent": "what_is_avtive",
+      "title": "What is Avtive?",
+      "patterns": ["what is avtive", "tell me about avtive", "what does avtive do", "what is this app", "explain avtive", "what is a digital business card", "who are you guys"],
+      "answer": "Avtive is a **digital business card app for smarter networking**. You create one profile, customise your card, and share it instantly by NFC tap, QR code or link. Avtive then helps you stay in touch with AI notes, smart follow-up reminders and contact management.",
+      "quick_replies": ["How does it work?", "Show me the features", "Join the waitlist"]
+    },
+    {
+      "intent": "how_it_works",
+      "title": "How does it work?",
+      "patterns": ["how does it work", "how do i use avtive", "how to get started", "steps to create a card", "how to make my digital card", "getting started"],
+      "answer": "It takes three steps:\n• **Create your profile** – add your personal, professional and social details.\n• **Customise your card** – pick templates, themes and styles that fit your brand.\n• **Share & stay connected** – share by tap or scan, and Avtive handles reminders and follow-ups.",
+      "quick_replies": ["How do I share my card?", "Can I customise my card?", "Join the waitlist"]
+    },
+    {
+      "intent": "features",
+      "title": "Features",
+      "patterns": ["what features do you have", "show me the features", "features list", "capabilities", "what are the main features"],
+      "answer": "Here's what Avtive offers:\n• **Smart digital business card** – share via QR, NFC or link, with branding and auto-updating details.\n• **AI smart notes & auto-reminders** – note key details and get follow-up reminders.\n• **Sharing control** – switch profile sections on or off at any time.\n• **AI networking** – AI-driven contact management and chat assistance.\n• **Card scanner** – turn any paper business card into a digital contact.",
+      "quick_replies": ["Scan a business card", "Tell me about AI reminders", "Privacy controls"]
+    },
+    {
+      "intent": "sharing",
+      "title": "Sharing your card (NFC, QR, link)",
+      "patterns": ["how do i share my card", "share via qr code", "nfc sharing", "what is nfc", "tap to share", "send my card by link", "share card with someone"],
+      "answer": "You can share your Avtive card three ways: **tap** a phone using NFC, let someone **scan your QR code**, or **send your card link** in any chat or email. Because your card updates automatically, people always have your latest details.",
+      "quick_replies": ["Can I customise my card?", "Privacy controls", "Join the waitlist"]
+    },
+    {
+      "intent": "ai_reminders",
+      "title": "AI smart notes and reminders",
+      "patterns": ["tell me about ai reminders", "ai notes", "follow up reminders", "how does the ai work", "smart notes", "auto reminders", "will it remind me to follow up"],
+      "answer": "After you meet someone, Avtive's AI can **record and note the key details** of the conversation and set **smart follow-up reminders**, so promising connections don't go cold. AI networking also helps you manage contacts and draft follow-ups.",
+      "quick_replies": ["Show me the features", "Join the waitlist"]
+    },
+    {
+      "intent": "privacy",
+      "title": "Data security and privacy",
+      "patterns": ["how does avtive ensure data security and privacy", "is my data safe", "privacy controls", "who can see my information", "data protection", "hide my phone number", "security of my data", "is my personal information safe"],
+      "answer": "You stay in control of what you share: profile information, contact details, portfolio & links and presentation can each be **switched on or off at any time**. In this prototype, card photos you scan are processed in memory and **never stored**, and scanned contacts are visible only to you. For full details of Avtive's data practices, please contact the team.",
+      "quick_replies": ["Talk to a human", "Scan a business card"],
+      "review_with_avtive": true
+    },
+    {
+      "intent": "customize",
+      "title": "Customising your card",
+      "patterns": ["can i customize my digital business card", "change card design", "custom branding", "themes and templates", "add my logo", "personalise my card", "change colours of my card"],
+      "answer": "Yes. You can choose from **templates, themes and styles**, add your branding, and decide which sections (profile, contact details, portfolio & links, presentation) appear on your card.",
+      "quick_replies": ["How do I share my card?", "Join the waitlist"]
+    },
+    {
+      "intent": "grow_network",
+      "title": "Growing your network",
+      "patterns": ["how can avtive help me grow my professional network", "grow my network", "networking benefits", "why should i switch to avtive", "benefits of a digital card", "better than paper cards"],
+      "answer": "Avtive tackles the usual networking problems – missed follow-ups, scattered contacts, outdated details and awkward exchanges. You share in one tap, your interactive profile stays current, and smart reminders make sure you follow up with the people who matter.",
+      "quick_replies": ["Tell me about AI reminders", "Join the waitlist"]
+    },
+    {
+      "intent": "early_access",
+      "title": "Early access and beta",
+      "patterns": ["how can i get early access", "beta access", "when is the launch", "be among the first users", "is the app available", "release date", "when can i download it"],
+      "answer": "Avtive's beta is **coming soon**. Join the waitlist to get **priority access and exclusive perks** when it opens. I can add you right here – it takes three quick questions.",
+      "quick_replies": ["Join the waitlist", "Is there a mobile app?"],
+      "action": "start_waitlist"
+    },
+    {
+      "intent": "join_waitlist",
+      "title": "Join the waitlist",
+      "patterns": ["join the waitlist", "sign me up", "add me to the waitlist", "i want to join", "register me", "waitlist", "subscribe"],
+      "answer": "Great! Let's get you on the waitlist.",
+      "action": "start_waitlist"
+    },
+    {
+      "intent": "mobile_app",
+      "title": "Mobile app availability",
+      "patterns": ["is there a mobile app", "android app", "iphone app", "play store", "app store", "ios version", "download the app"],
+      "answer": "The Avtive mobile app is **coming soon** to Google Play and the App Store. Join the waitlist and you'll be among the first to know when it's available.",
+      "quick_replies": ["Join the waitlist"]
+    },
+    {
+      "intent": "card_scanner",
+      "title": "Card scanner (OCR)",
+      "patterns": ["scan a business card", "card scanner", "scan paper card", "ocr", "read a visiting card", "convert paper business card", "digitise a card", "extract details from a card photo"],
+      "answer": "Avtive's **Card Scanner** turns a paper business card into a digital contact. Upload or take a photo of the card and it reads the name, title, company, phone, email, website and address. You can check and correct each field, then save the contact or download it as a vCard.",
+      "quick_replies": ["Open the card scanner", "Is my scan stored?"],
+      "action": "open_scanner"
+    },
+    {
+      "intent": "scanner_tips",
+      "title": "Tips for a good scan",
+      "patterns": ["scan is not accurate", "tips for scanning", "card not detected", "wrong details extracted", "scanner made a mistake", "how to get better scan results"],
+      "answer": "For the best results:\n• Place the card on a plain, contrasting surface.\n• Use good, even light and avoid glare.\n• Fill most of the frame with the card and keep it flat.\nYou can always edit any field before saving.",
+      "quick_replies": ["Open the card scanner"]
+    },
+    {
+      "intent": "scan_storage",
+      "title": "Are scanned images stored?",
+      "patterns": ["is my scan stored", "do you keep the card photo", "where is the image saved", "delete my scanned card", "who can see scanned contacts"],
+      "answer": "No. The card photo is processed in memory and **discarded right after reading**. Only the contact details you choose to save are kept, and they're visible only to you. You can delete a saved contact at any time from **My contacts**.",
+      "quick_replies": ["Open the card scanner"]
+    },
+    {
+      "intent": "team",
+      "title": "Avtive for teams",
+      "patterns": ["is there a team plan", "use avtive for my company", "cards for my employees", "team cards", "business accounts", "for organisations"],
+      "answer": "Yes – Avtive works for **individuals and teams**. Teams can give every member a consistent, branded card and keep company details up to date in one place. For a team set-up, the Avtive team will be happy to talk to you.",
+      "quick_replies": ["Talk to a human", "Join the waitlist"],
+      "review_with_avtive": true
+    },
+    {
+      "intent": "pricing",
+      "title": "Pricing",
+      "patterns": ["how much does it cost", "pricing", "is it free", "price of avtive", "subscription cost", "plans and prices", "charges"],
+      "answer": "Pricing hasn't been announced yet. Waitlist members get **priority access and exclusive perks** at launch. For a team quote, please contact the Avtive team.",
+      "quick_replies": ["Join the waitlist", "Talk to a human"],
+      "review_with_avtive": true
+    },
+    {
+      "intent": "human",
+      "title": "Talk to a human",
+      "patterns": ["talk to a human", "contact support", "speak to someone", "customer service", "phone number", "email address", "contact avtive", "whatsapp", "i need help from a person"],
+      "answer": "Of course. You can reach the Avtive team on **WhatsApp or by phone at +92 312 5175041**, or email **info@avtive.app**.",
+      "action": "handoff"
+    },
+    {
+      "intent": "bot_identity",
+      "title": "About the assistant",
+      "patterns": ["are you a bot", "are you human", "who are you", "what are you", "is this ai"],
+      "answer": "I'm the Avtive Assistant, an automated helper. I answer questions about Avtive, help you scan business cards and join the waitlist. For anything else, I can connect you with the team.",
+      "quick_replies": ["Talk to a human", "What is Avtive?"]
+    },
+    {
+      "intent": "thanks",
+      "title": "Thanks",
+      "patterns": ["thanks", "thank you", "great thanks", "that was helpful", "shukriya", "awesome"],
+      "answer": "You're welcome! Is there anything else I can help you with?",
+      "quick_replies": ["Scan a business card", "Join the waitlist"]
+    },
+    {
+      "intent": "goodbye",
+      "title": "Goodbye",
+      "patterns": ["bye", "goodbye", "see you", "that's all", "allah hafiz", "nothing else"],
+      "answer": "Thanks for stopping by. Happy networking!"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{% from "partials/macros.html" import icon %}
+<div class="chat" id="chat" data-chat>
+  <div class="chat-nudge" data-chat-nudge hidden>
+    <button type="button" class="chat-nudge-close" aria-label="Dismiss" data-chat-nudge-close>{{ icon('close') }}</button>
+    <strong>Hi there 👋</strong> Questions about Avtive? Want to scan a business card? I can help.
+  </div>
+  <button class="chat-launcher" type="button" aria-label="Open Avtive Assistant chat" aria-expanded="false" aria-controls="chat-panel" data-chat-toggle>
+    <span class="launcher-open">{{ icon('chat') }}</span><span class="launcher-close">{{ icon('close') }}</span>
+  </button>
+  <section class="chat-panel" id="chat-panel" role="dialog" aria-label="Avtive Assistant" aria-hidden="true">
+    <header class="chat-header">
+      <span class="chat-avatar"><img src="{{ url_for('static', filename='img/mark.svg') }}" alt=""></span>
+      <div class="chat-title"><strong>Avtive Assistant</strong><span><i class="dot"></i> Online · replies instantly</span></div>
+      <button class="chat-icon-btn" type="button" aria-label="Start a new conversation" title="New conversation" data-chat-restart>{{ icon('refresh') }}</button>
+      <button class="chat-icon-btn" type="button" aria-label="Close chat" data-chat-close>{{ icon('close') }}</button>
+    </header>
+    <div class="chat-log" role="log" aria-live="polite" aria-relevant="additions" data-chat-log></div>
+    <div class="chat-quick" data-chat-quick></div>
+    <form class="chat-input" data-chat-form autocomplete="off">
+      <label class="sr-only" for="chat-text">Message</label>
+      <input id="chat-text" name="message" maxlength="500" placeholder="Ask about Avtive…" data-chat-text>
+      <button type="submit" class="chat-send" aria-label="Send message" data-chat-send>{{ icon('send') }}</button>
+    </form>
+    <p class="chat-foot">Automated assistant · <a href="{{ contact.whatsapp }}" target="_blank" rel="noopener">Talk to a human</a></p>
+  </section>
+</div>
